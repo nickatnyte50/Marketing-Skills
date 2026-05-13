@@ -1,4 +1,4 @@
-# AGENTS.md
+# CLAUDE.md
 
 Guidelines for AI agents working in this repository.
 
@@ -10,40 +10,73 @@ This repository contains **Agent Skills** for AI agents following the [Agent Ski
 - **GitHub**: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 - **Creator**: Corey Haines
 - **License**: MIT
+- **Current skill count**: 41
+- **Plugin version**: 1.10.0
 
 ## Repository Structure
 
 ```
 marketingskills/
 ├── .claude-plugin/
-│   └── marketplace.json   # Claude Code plugin marketplace manifest
-├── skills/                # Agent Skills
+│   ├── marketplace.json   # Claude Code plugin marketplace manifest
+│   └── plugin.json        # Plugin manifest (skills path declaration)
+├── .github/
+│   ├── ISSUE_TEMPLATE/    # Skill request template
+│   ├── PULL_REQUEST_TEMPLATE/  # PR templates (new-skill, skill-update, documentation)
+│   ├── scripts/
+│   │   └── sync-skills.js # Auto-syncs marketplace.json + README on push to main
+│   └── workflows/
+│       ├── sync-skills.yml    # Runs sync-skills.js when skills/** changes
+│       └── validate-skill.yml # Validates changed SKILL.md files on PR/push
+├── skills/                # Agent Skills (41 total)
 │   └── skill-name/
-│       └── SKILL.md       # Required skill file
+│       ├── SKILL.md       # Required skill file (<500 lines)
+│       ├── evals/
+│       │   └── evals.json # Automated quality evals (most skills)
+│       ├── references/    # Optional — detailed docs loaded on demand
+│       ├── scripts/       # Optional — executable code
+│       └── assets/        # Optional — templates, data files
 ├── tools/
-│   ├── clis/              # Zero-dependency Node.js CLI tools (51 tools)
+│   ├── clis/              # Zero-dependency Node.js CLI tools (62 tools)
 │   ├── composio/          # Composio integration layer (quick start + toolkit mapping)
-│   ├── integrations/      # API integration guides per tool
+│   ├── integrations/      # API integration guides (80 guides)
 │   └── REGISTRY.md        # Tool index with capabilities
+├── AGENTS.md              # This file — also symlinked as CLAUDE.md
 ├── CONTRIBUTING.md
 ├── LICENSE
-└── README.md
+├── README.md
+├── VERSIONS.md            # Version tracking for all skills
+├── validate-skills.sh     # Local validation script (spec-compliant)
+└── validate-skills-official.sh  # Official spec validator wrapper
 ```
 
 ## Build / Lint / Test Commands
 
-**Skills** are content-only (no build step). Verify manually:
-- YAML frontmatter is valid
-- `name` field matches directory name exactly
-- `name` is 1-64 chars, lowercase alphanumeric and hyphens only
-- `description` is 1-1024 characters
+**Skills** are content-only (no build step). Validate with the included scripts:
 
-**CLI tools** (`tools/clis/*.js`) are zero-dependency Node.js scripts (Node 18+). Verify with:
 ```bash
-node --check tools/clis/<name>.js   # Syntax check
-node tools/clis/<name>.js           # Show usage (no args = help)
-node tools/clis/<name>.js <cmd> --dry-run  # Preview request without sending
+# Run the full local skill audit (recommended before PRs)
+bash validate-skills.sh
+
+# Syntax-check a CLI tool
+node --check tools/clis/<name>.js
+
+# Show CLI tool usage (no args = help)
+node tools/clis/<name>.js
+
+# Preview a CLI request without sending it
+node tools/clis/<name>.js <cmd> --dry-run
 ```
+
+`validate-skills.sh` checks every skill under `skills/` and reports:
+- Missing `SKILL.md`
+- Missing/invalid YAML frontmatter
+- `name` field mismatches or format violations
+- Description length (1–1024 chars) and trigger phrase presence
+- `SKILL.md` line count exceeding 500
+- Non-standard license values
+
+**CI** runs automatically on PR/push targeting `main` when `SKILL.md` files change (`.github/workflows/validate-skill.yml`). The `sync-skills` workflow auto-updates `marketplace.json` and `README.md` when skills are merged.
 
 ## Agent Skills Specification
 
@@ -65,7 +98,7 @@ description: What this skill does and when to use it. Include trigger phrases.
 | `name`        | Yes      | 1-64 chars, lowercase `a-z`, numbers, hyphens. Must match dir.   |
 | `description` | Yes      | 1-1024 chars. Describe what it does and when to use it.          |
 | `license`     | No       | License name (default: MIT)                                      |
-| `metadata`    | No       | Key-value pairs (author, version, etc.)                          |
+| `metadata`    | No       | Key-value pairs — place `version` here, not top-level           |
 
 ### Name Field Rules
 
@@ -81,10 +114,12 @@ description: What this skill does and when to use it. Include trigger phrases.
 
 ```
 skills/skill-name/
-├── SKILL.md        # Required - main instructions (<500 lines)
-├── references/     # Optional - detailed docs loaded on demand
-├── scripts/        # Optional - executable code
-└── assets/         # Optional - templates, data files
+├── SKILL.md        # Required — main instructions (<500 lines)
+├── evals/
+│   └── evals.json  # Automated quality evals
+├── references/     # Optional — detailed docs loaded on demand
+├── scripts/        # Optional — executable code
+└── assets/         # Optional — templates, data files
 ```
 
 ## Writing Style Guidelines
@@ -136,7 +171,7 @@ This repo also serves as a plugin marketplace. The manifest at `.claude-plugin/m
 /plugin install marketing-skills
 ```
 
-See [Claude Code plugins documentation](https://code.claude.com/docs/en/plugins.md) for details.
+`plugin.json` declares `"skills": "./skills"` so Claude Code can discover all skills automatically. See [Claude Code plugins documentation](https://code.claude.com/docs/en/plugins.md) for details.
 
 ## Git Workflow
 
@@ -153,21 +188,24 @@ Follow the [Conventional Commits](https://www.conventionalcommits.org/) specific
 - `feat: add skill-name skill`
 - `fix: improve clarity in page-cro`
 - `docs: update README`
+- `chore: sync skills with marketplace.json and README`
 
 ### Pull Request Checklist
 
 - [ ] `name` matches directory name exactly
 - [ ] `name` follows naming rules (lowercase, hyphens, no `--`)
-- [ ] `description` is 1-1024 chars with trigger phrases
+- [ ] `description` is 1–1024 chars with trigger phrases and related-skill references
 - [ ] `SKILL.md` is under 500 lines
+- [ ] `validate-skills.sh` passes locally
+- [ ] `evals/evals.json` added if the skill warrants automated evals
 - [ ] No sensitive data or credentials
 
 ## Tool Integrations
 
 This repository includes a tools registry for agent-compatible marketing tools.
 
-- **Tool discovery**: Read `tools/REGISTRY.md` to see available tools and their capabilities
-- **Integration details**: See `tools/integrations/{tool}.md` for API endpoints, auth, and common operations
+- **Tool discovery**: Read `tools/REGISTRY.md` (80 integration guides, 62 CLIs)
+- **Integration details**: `tools/integrations/{tool}.md` — API endpoints, auth, common operations
 - **MCP-enabled tools**: ga4, stripe, mailchimp, google-ads, resend, zapier, zoominfo, clay, supermetrics, coupler, outreach, crossbeam, introw, composio
 - **Composio** (integration layer): Adds MCP access to OAuth-heavy tools without native MCP servers (HubSpot, Salesforce, Meta Ads, LinkedIn Ads, Google Sheets, Slack, etc.). See `tools/integrations/composio.md`
 
@@ -176,10 +214,14 @@ This repository includes a tools registry for agent-compatible marketing tools.
 ```
 tools/
 ├── REGISTRY.md              # Index of all tools with capabilities
-└── integrations/            # Detailed integration guides
+├── clis/                    # 62 zero-dependency Node.js CLI tools (Node 18+)
+├── composio/
+│   ├── README.md            # Composio quick-start guide
+│   └── marketing-tools.md  # Full toolkit mapping
+└── integrations/            # 80 detailed API integration guides
     ├── ga4.md
     ├── stripe.md
-    ├── rewardful.md
+    ├── composio.md
     └── ...
 ```
 
@@ -218,7 +260,36 @@ When using any skill from this repository:
 
 ## Skill Categories
 
-See `README.md` for the current list of skills organized by category. When adding new skills, follow the naming patterns of existing skills in that category.
+See `README.md` for the full table. Current skills (41 total) organized by category:
+
+### Conversion Optimization
+`page-cro`, `signup-flow-cro`, `onboarding-cro`, `form-cro`, `popup-cro`, `paywall-upgrade-cro`
+
+### Content & Copy
+`copywriting`, `copy-editing`, `cold-email`, `email-sequence`, `social-content`, `image`, `video`
+
+### SEO & Discovery
+`seo-audit`, `ai-seo`, `programmatic-seo`, `site-architecture`, `competitor-alternatives`, `schema-markup`, `aso-audit`
+
+### Paid & Distribution
+`paid-ads`, `ad-creative`
+
+### Measurement & Testing
+`analytics-tracking`, `ab-test-setup`
+
+### Strategy & Monetization
+`content-strategy`, `marketing-ideas`, `marketing-psychology`, `launch-strategy`, `pricing-strategy`
+
+### Growth & Retention
+`referral-program`, `free-tool-strategy`, `churn-prevention`, `community-marketing`, `co-marketing`, `lead-magnets`, `directory-submissions`
+
+### Research & Intelligence
+`customer-research`, `competitor-profiling`, `product-marketing-context`
+
+### Sales & RevOps
+`revops`, `sales-enablement`
+
+When adding a new skill, follow the naming patterns of existing skills in the closest category.
 
 ## Claude Code-Specific Enhancements
 
@@ -252,3 +323,12 @@ Recent commits: !`git log --oneline -5 2>/dev/null`
 ```
 
 **Why this is Claude Code-only**: Other agents that load skills will see the literal `` !`command` `` string rather than executing it, which would appear as garbled instructions. Keep cross-agent skill files free of this syntax.
+
+## Auto-Sync Behavior
+
+The `sync-skills` CI workflow runs `node .github/scripts/sync-skills.js` whenever `skills/**` changes on `main`. This script automatically keeps the following in sync — do not manually edit them unless you also update the source skills:
+
+- `.claude-plugin/marketplace.json` — skill list in the `plugins[].skills` array
+- `README.md` — the `<!-- SKILLS:START -->…<!-- SKILLS:END -->` table
+
+Commit message for auto-sync commits is: `chore: sync skills with marketplace.json and README` (authored by Coreybot).
