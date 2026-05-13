@@ -1,0 +1,50 @@
+{
+  "skill_name": "marketing-post",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write me an Instagram post about my fitness journey. I just hit 100 workouts this year and want to share it with my followers. Keep it motivational but real. Casual tone.",
+      "expected_output": "A copy-paste-ready Instagram caption with a strong personal hook referencing the 100-workout milestone, 2-3 sentences of authentic reflection, a motivational CTA (e.g., comment, tag a friend), and a set of 5-10 relevant hashtags. Should feel personal and genuine, not generic.",
+      "assertions": [
+        "Must include a hook in the first line that references the milestone or grabs attention",
+        "Must be written in first person with a casual, authentic voice",
+        "Must include a CTA (comment, tag someone, share, etc.)",
+        "Must include 5-10 relevant hashtags for Instagram",
+        "Must provide an alternative version with a different angle",
+        "Must NOT use corporate or overly polished language"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make a marketing post for my school's bake sale on Facebook. It's happening Friday, May 17 at lunch in the main hallway. All money goes to the senior class trip fund. We'll have brownies, cookies, and rice crispy treats.",
+      "expected_output": "A Facebook post that leads with an exciting hook (not 'We are excited to announce'), includes all key logistics (date, time, location, cause, items available), ends with a clear CTA to attend or share, and matches a casual community tone appropriate for a school Facebook group.",
+      "assertions": [
+        "Must lead with an engaging hook — NOT 'We are excited to announce'",
+        "Must clearly state the date (Friday, May 17), location (main hallway), and timing (lunch)",
+        "Must mention the cause (senior class trip fund)",
+        "Must list at least some of the items available (brownies, cookies, rice crispy treats)",
+        "Must include a CTA to attend, share, or spread the word",
+        "Must be 40-200 words appropriate for Facebook",
+        "Must provide an alternative version"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write a LinkedIn post announcing our new product feature. We just launched a direct integration with Salesforce that saves sales teams about 2 hours per week on manual data entry. Professional tone.",
+      "expected_output": "A LinkedIn post (150-300 words) that opens with a customer-focused hook about the time saved or problem solved (not 'We are excited'), explains the Salesforce integration clearly with the 2-hour benefit called out, and ends with a CTA to try it or learn more. Provides an alternative version. No more than 5 hashtags.",
+      "assertions": [
+        "Must open with a customer benefit hook, NOT 'We are excited to announce'",
+        "Must specifically mention the Salesforce integration",
+        "Must call out the 2-hour per week time savings",
+        "Must be 150-300 words appropriate for LinkedIn",
+        "Must include a professional but direct CTA",
+        "Must include 3-5 relevant LinkedIn hashtags",
+        "Must provide an alternative version with a different angle or tone",
+        "Must briefly explain why the chosen hook or structure was used"
+      ],
+      "files": []
+    }
+  ]
+}
