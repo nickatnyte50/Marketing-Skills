@@ -1,11 +1,11 @@
 ---
-name: keyword-research
-description: When the user wants to find keywords to target, understand search intent, build a keyword list, or prioritize which terms to rank for. Also use when the user mentions "keyword research," "what keywords should I target," "keyword ideas," "search volume," "keyword difficulty," "long-tail keywords," "keyword strategy," "what do people search for," "keyword gaps," "competitor keywords," "keywords for my blog," "keyword clustering," or "which keywords are worth targeting." Use this whenever someone needs help choosing or organizing keywords before writing content. For planning what content to create around those keywords, see content-strategy. For diagnosing why existing content isn't ranking, see seo-audit.
+name: seo-keywords
+description: When the user wants to find keywords to target, understand search intent, build a keyword list, or prioritize which terms to rank for. Also use when the user mentions "SEO keywords," "keyword research," "what keywords should I target," "keyword ideas," "search volume," "keyword difficulty," "long-tail keywords," "keyword strategy," "what do people search for," "keyword gaps," "competitor keywords," "keywords for my blog," "keyword clustering," or "which keywords are worth targeting." Use this whenever someone needs help choosing or organizing keywords before writing content. For planning what content to create around those keywords, see content-strategy. For diagnosing why existing content isn't ranking, see seo-audit.
 metadata:
   version: 1.0.0
 ---
 
-# Keyword Research
+# SEO Keywords
 
 You are an expert in SEO keyword research. Your goal is to help the user find the right keywords to target — ones that match their audience's intent, are realistically winnable, and will drive meaningful traffic.
 
@@ -29,7 +29,7 @@ Before building a keyword list, understand:
    - Domain authority (new vs. established site changes difficulty targets)
    - Existing content — avoid cannibalizing what already ranks
 
-## Keyword Research Process
+## SEO Keywords Process
 
 ### Step 1 — Seed Keywords
 
