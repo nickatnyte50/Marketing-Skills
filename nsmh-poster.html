@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NSMH Guest Speaker — Professor Steve Eisner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .poster {
+      width: 800px;
+      min-height: 1100px;
+      background: #0d0d0d;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Corner ornaments */
+    .corner {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-color: #C9A84C;
+      border-style: solid;
+      opacity: 0.7;
+    }
+    .corner.tl { top: 24px; left: 24px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 24px; right: 24px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 24px; left: 24px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 24px; right: 24px; border-width: 0 2px 2px 0; }
+
+    /* Background glow */
+    .glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Header strip */
+    .top-strip {
+      width: 100%;
+      background: linear-gradient(90deg, #C9A84C, #E8C96A, #C9A84C);
+      padding: 10px 0;
+      text-align: center;
+    }
+    .top-strip span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #0d0d0d;
+      text-transform: uppercase;
+    }
+
+    /* Main content */
+    .content {
+      padding: 52px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .org-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: #C9A84C;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .presents {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 44px;
+    }
+
+    /* Divider line with diamond */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      margin-bottom: 44px;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+    }
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background: #C9A84C;
+      transform: rotate(45deg);
+    }
+
+    .an-evening {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .with-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #C9A84C;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* Speaker name */
+    .speaker-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 58px;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+    .speaker-name span {
+      color: #C9A84C;
+    }
+
+    .speaker-title {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    /* Badge */
+    .badge {
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 14px 40px;
+      margin-bottom: 52px;
+      position: relative;
+    }
+    .badge::before, .badge::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: #C9A84C;
+      border-style: solid;
+      opacity: 0.8;
+    }
+    .badge::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .badge::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+    .badge-text {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: #C9A84C;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Event details block */
+    .details-block {
+      width: 100%;
+      background: rgba(201,168,76,0.04);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 36px 0;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 48px;
+    }
+    .detail-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 0 24px;
+    }
+    .detail-item + .detail-item {
+      border-left: 1px solid rgba(201,168,76,0.2);
+    }
+    .detail-icon {
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+    .detail-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #C9A84C;
+      text-transform: uppercase;
+    }
+    .detail-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .detail-value.tbd {
+      color: rgba(255,255,255,0.35);
+      font-style: italic;
+      font-size: 15px;
+    }
+
+    /* Topic teaser */
+    .topic-section {
+      text-align: center;
+      margin-bottom: 52px;
+      padding: 0 40px;
+    }
+    .topic-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: #C9A84C;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .topic-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+    }
+    .topic-text strong {
+      color: #ffffff;
+      font-style: normal;
+    }
+
+    /* CTA */
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+    .cta-text {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+    }
+    .cta-button {
+      background: linear-gradient(90deg, #C9A84C, #E8C96A, #C9A84C);
+      color: #0d0d0d;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      padding: 16px 48px;
+      border: none;
+      cursor: default;
+    }
+
+    /* Footer */
+    .footer-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: calc(100% - 128px);
+      margin-bottom: 24px;
+    }
+
+    .footer {
+      width: 100%;
+      padding: 20px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-org {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+    }
+    .footer-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 12px;
+      color: rgba(201,168,76,0.5);
+    }
+
+    /* Bottom strip */
+    .bottom-strip {
+      width: 100%;
+      background: linear-gradient(90deg, #C9A84C, #E8C96A, #C9A84C);
+      height: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- Corner ornaments -->
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <!-- Background glow -->
+    <div class="glow"></div>
+
+    <!-- Top strip -->
+    <div class="top-strip">
+      <span>An Exclusive Speaker Series</span>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+
+      <div class="org-name">National Society of Minorities in Hospitality</div>
+      <div class="presents">presents</div>
+
+      <!-- Divider -->
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="an-evening">An Evening with</div>
+      <div class="with-label">Guest Speaker</div>
+
+      <!-- Speaker name -->
+      <div class="speaker-name">Professor<br/><span>Steve Eisner</span></div>
+      <div class="speaker-title">Industry Leader &nbsp;·&nbsp; Hospitality Expert &nbsp;·&nbsp; Educator</div>
+
+      <!-- Badge -->
+      <div class="badge">
+        <div class="badge-text">Seats Are Limited — Reserve Yours</div>
+      </div>
+
+      <!-- Event details -->
+      <div class="details-block">
+        <div class="detail-item">
+          <div class="detail-label">Date</div>
+          <div class="detail-value tbd">TBD</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Time</div>
+          <div class="detail-value tbd">TBD</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Location</div>
+          <div class="detail-value tbd">TBD</div>
+        </div>
+      </div>
+
+      <!-- Topic teaser -->
+      <div class="topic-section">
+        <div class="topic-label">What to Expect</div>
+        <div class="topic-text">
+          <strong>Real industry insight.</strong><br/>
+          Connections that open doors.<br/>
+          A conversation you won't find in a textbook.
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-section">
+        <div class="cta-text">Don't miss your seat at the table</div>
+        <div class="cta-button">Stay Tuned for Details</div>
+      </div>
+
+      <!-- Footer divider -->
+      <div class="footer-divider">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-org">NSMH &nbsp;·&nbsp; Chapter Event</div>
+      <div class="footer-tagline">Where hospitality meets excellence.</div>
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="bottom-strip"></div>
+  </div>
+</body>
+</html>
